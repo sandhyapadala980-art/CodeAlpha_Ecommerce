@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Order Success | Nova Market{% endblock %}
+{% block content %}
+<section class="card success-card">
+    <p class="eyebrow">Order placed</p>
+    <h1>Thanks, {{ order.full_name }}.</h1>
+    <p>Your order #{{ order.id }} is now being processed.</p>
+    <p class="price">Total: ${{ order.total_amount }}</p>
+    <a class="button button-accent" href="{% url 'product_list' %}">Continue shopping</a>
+</section>
+{% endblock %}

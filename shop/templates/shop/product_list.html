@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Shop | Nova Market{% endblock %}
+{% block content %}
+<section class="hero">
+    <div>
+        <p class="eyebrow">Fresh picks</p>
+        <h1>Everything you need in one polished storefront.</h1>
+        <p class="hero-copy">Browse products, keep items in your cart, and place orders after logging in.</p>
+    </div>
+</section>
+
+<section class="grid products-grid">
+    {% for product in products %}
+        <article class="card product-card">
+            <div class="product-meta">
+                <span class="pill">In stock: {{ product.stock }}</span>
+            </div>
+            <h2>{{ product.name }}</h2>
+            <p>{{ product.description|truncatewords:18 }}</p>
+            <div class="card-footer">
+                <strong>${{ product.price }}</strong>
+                <a class="button" href="{% url 'product_detail' product.slug %}">View details</a>
+            </div>
+        </article>
+    {% empty %}
+        <p>No products are available yet.</p>
+    {% endfor %}
+</section>
+{% endblock %}

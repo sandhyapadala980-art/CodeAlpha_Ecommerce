@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}My Orders | Nova Market{% endblock %}
+{% block content %}
+<h1>My Orders</h1>
+{% for order in orders %}
+    <section class="card stack">
+        <div class="summary-row">
+            <strong>Order #{{ order.id }}</strong>
+            <span>{{ order.status }}</span>
+        </div>
+        <p>{{ order.created_at }}</p>
+        <p>Total: ${{ order.total_amount }}</p>
+        {% for item in order.items.all %}
+            <p>{{ item.product.name }} x {{ item.quantity }} - ${{ item.unit_price }}</p>
+        {% endfor %}
+    </section>
+{% empty %}
+    <p class="card">You have not placed any orders yet.</p>
+{% endfor %}
+{% endblock %}
